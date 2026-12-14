@@ -1,0 +1,16 @@
+{
+  "name": "movie-picker",
+  "version": "1.0.0",
+  "description": "",
+  "main": "qfx_checker.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "nodemailer": "^10.6.7"
+  }
+}
