@@ -12,6 +12,10 @@ const els = {
   intervalMinutes: document.getElementById("intervalMinutes"),
   cooldownMinutes: document.getElementById("cooldownMinutes"),
   webhookUrl: document.getElementById("webhookUrl"),
+  newEmail: document.getElementById("newEmail"),
+  addEmailBtn: document.getElementById("addEmailBtn"),
+  emailError: document.getElementById("emailError"),
+  emailList: document.getElementById("emailList"),
   keepChecking: document.getElementById("keepChecking"),
   playSound: document.getElementById("playSound"),
   lastChecked: document.getElementById("lastChecked"),
@@ -43,6 +47,8 @@ async function render() {
   els.keepChecking.checked = config.keepChecking ?? true;
   els.playSound.checked = config.playSound ?? true;
 
+  renderEmails(Array.isArray(config.emails) ? config.emails : []);
+
   els.bookLink.href = `https://www.qfxcinemas.com/movie-details/${els.movieId.value}/1/3`;
 
   els.lastChecked.textContent = state.lastCheckTime
@@ -63,6 +69,69 @@ async function render() {
     }
   }
 }
+
+function renderEmails(emails) {
+  els.emailList.replaceChildren();
+  for (const email of emails) {
+    const li = document.createElement("li");
+    li.className = "email-chip";
+
+    const span = document.createElement("span");
+    span.textContent = email;
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "email-remove";
+    removeBtn.textContent = "×";
+    removeBtn.title = `Remove ${email}`;
+    removeBtn.addEventListener("click", async () => {
+      const { config = {} } = await browser.storage.local.get("config");
+      const nextEmails = (config.emails || []).filter((item) => item !== email);
+      await browser.storage.local.set({ config: { ...config, emails: nextEmails } });
+      await render();
+    });
+
+    li.append(span, removeBtn);
+    els.emailList.appendChild(li);
+  }
+}
+
+async function addEmail() {
+  const email = els.newEmail.value.trim().toLowerCase();
+  els.emailError.hidden = true;
+
+  if (!email) return;
+
+  const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (!isValid) {
+    els.emailError.textContent = "Enter a valid email address.";
+    els.emailError.hidden = false;
+    return;
+  }
+
+  const { config = {} } = await browser.storage.local.get("config");
+  const current = Array.isArray(config.emails) ? config.emails : [];
+  if (current.includes(email)) {
+    els.emailError.textContent = "This email is already added.";
+    els.emailError.hidden = false;
+    return;
+  }
+
+  await browser.storage.local.set({
+    config: { ...config, emails: [...current, email] },
+  });
+  els.newEmail.value = "";
+  await render();
+}
+
+els.addEmailBtn.addEventListener("click", addEmail);
+
+els.newEmail.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    addEmail();
+  }
+});
 
 async function saveConfig() {
   const { config: existing = {} } = await browser.storage.local.get("config");

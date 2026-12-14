@@ -59,9 +59,19 @@
       </div>
 
       <label class="field">
-        <span>Webhook URL (optional, HTTPS)</span>
+        <span>Webhook / Email Relay URL (optional, HTTPS)</span>
         <input id="webhookUrl" type="url" placeholder="https://discord.com/api/webhooks/..." />
       </label>
+
+      <div class="field">
+        <span>Add Gmail Recipients</span>
+        <div class="email-input-row">
+          <input id="newEmail" type="email" placeholder="friend@gmail.com" />
+          <button id="addEmailBtn" type="button" class="btn btn-secondary">Add</button>
+        </div>
+        <p id="emailError" class="error-text" hidden></p>
+        <ul id="emailList" class="email-list"></ul>
+      </div>
 
       <div class="checkboxes">
         <label class="checkbox">

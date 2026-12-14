@@ -157,6 +157,56 @@ h2 {
   font-size: 12px;
 }
 
+.email-input-row {
+  display: flex;
+  gap: 6px;
+}
+
+.email-input-row input {
+  flex: 1;
+}
+
+.error-text {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: #f87171;
+}
+
+.email-list {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.email-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text);
+}
+
+.email-remove {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.email-remove:hover {
+  color: #f87171;
+}
+
 .checkboxes {
   display: flex;
   justify-content: space-between;

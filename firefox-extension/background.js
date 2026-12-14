@@ -11,6 +11,7 @@ const DEFAULT_CONFIG = {
   keepChecking: true,
   playSound: true,
   webhookUrl: "",
+  emails: [],
   enabled: false,
 };
 
@@ -61,7 +62,7 @@ function playSound() {
   }
 }
 
-async function sendWebhook(webhookUrl, message) {
+async function sendWebhook(webhookUrl, payload) {
   if (!webhookUrl || !webhookUrl.startsWith("https://")) {
     return false;
   }
@@ -69,7 +70,7 @@ async function sendWebhook(webhookUrl, message) {
     const res = await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ content: message, text: message }),
+      body: JSON.stringify(payload),
     });
     return res.ok;
   } catch {
@@ -95,12 +96,26 @@ async function triggerAlert(config, showCount, isTest = false) {
     await playSound();
   }
 
+  const recipients = Array.isArray(config.emails) ? config.emails : [];
+  if (recipients.length > 0) {
+    await appendLog(`Email recipients: ${recipients.join(", ")}`);
+  }
+
   if (config.webhookUrl) {
-    const ok = await sendWebhook(
-      config.webhookUrl,
-      `${title}\n${config.cinemaName} (${showCount} shows)\n${bookingUrl}`
-    );
-    await appendLog(ok ? "Webhook alert sent." : "Webhook alert failed.");
+    const text = `${title}\n${config.cinemaName} (${showCount} shows)\n${bookingUrl}`;
+    const ok = await sendWebhook(config.webhookUrl, {
+      content: text,
+      text,
+      movieId: config.movieId,
+      movieName: config.movieName,
+      cinemaId: config.cinemaId,
+      cinemaName: config.cinemaName,
+      showCount,
+      bookingUrl,
+      emails: recipients,
+      isTest,
+    });
+    await appendLog(ok ? "Webhook/relay alert sent." : "Webhook/relay alert failed.");
   }
 }
 
