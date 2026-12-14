@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QFX Ticket Checker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="title-row">
+        <img src="icons/icon-48.png" alt="QFX Ticket Checker" class="logo" />
+        <div>
+          <h1>QFX Ticket Checker</h1>
+          <p id="statusText" class="status-pill">Idle</p>
+        </div>
+      </div>
+      <button id="toggleBtn" type="button" class="btn btn-primary">Start</button>
+    </header>
+
+    <section class="actions-bar">
+      <button id="checkNowBtn" type="button" class="btn btn-secondary">Check Now</button>
+      <button id="testAlertBtn" type="button" class="btn btn-secondary">Test Alert</button>
+      <a id="bookLink" href="https://www.qfxcinemas.com/movie-details/723/1/3" target="_blank" rel="noopener noreferrer" class="btn btn-link">Open QFX</a>
+    </section>
+
+    <form id="configForm" class="form">
+      <div class="grid">
+        <label class="field">
+          <span>Movie ID</span>
+          <input id="movieId" type="number" min="1" required />
+        </label>
+        <label class="field">
+          <span>Cinema ID</span>
+          <input id="cinemaId" type="number" min="1" required />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Movie Name</span>
+        <input id="movieName" type="text" required />
+      </label>
+
+      <label class="field">
+        <span>Cinema Name</span>
+        <input id="cinemaName" type="text" required />
+      </label>
+
+      <div class="grid">
+        <label class="field">
+          <span>Interval (min)</span>
+          <input id="intervalMinutes" type="number" min="1" max="1440" required />
+        </label>
+        <label class="field">
+          <span>Cooldown (min)</span>
+          <input id="cooldownMinutes" type="number" min="1" max="1440" required />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Webhook URL (optional, HTTPS)</span>
+        <input id="webhookUrl" type="url" placeholder="https://discord.com/api/webhooks/..." />
+      </label>
+
+      <div class="checkboxes">
+        <label class="checkbox">
+          <input id="keepChecking" type="checkbox" />
+          <span>Keep checking after alert</span>
+        </label>
+        <label class="checkbox">
+          <input id="playSound" type="checkbox" />
+          <span>Play sound alert</span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-save">Save Settings</button>
+    </form>
+
+    <section class="logs-section">
+      <div class="logs-header">
+        <h2>Recent Logs</h2>
+        <span id="lastChecked" class="muted">Never</span>
+      </div>
+      <ul id="logList" class="log-list"></ul>
+    </section>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "QFX Ticket Checker",
+  "version": "1.0.0",
+  "description": "Monitor QFX Cinemas showtimes and get instant browser notifications, sound alerts, and optional webhook alerts when tickets open.",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "QFX Ticket Checker",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    }
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "permissions": [
+    "alarms",
+    "storage",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://website-api.qfxcinemas.com/*"
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "qfx-ticket-checker@jay-sambhu.github.io",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}
